@@ -24,3 +24,5 @@ function App() {
 }
 
 export default App;
+
+// Learning Git diff command
