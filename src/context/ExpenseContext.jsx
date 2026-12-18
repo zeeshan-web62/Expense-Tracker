@@ -1,10 +1,11 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect} from "react";
 import expensesData from "../data/Expenses";
 
 export const ExpenseContext = createContext();
 
 export function ExpenseProvider({ children }) {
- 
+
+  
 const [expenses, setExpenses] = useState(() => {
   try {
     const savedExpenses = localStorage.getItem("expenses");
@@ -31,7 +32,7 @@ const [editingExpense, setEditingExpense] = useState(null);
     id: Date.now(),
     title: expense.title,
     amount: expense.amount,
-    category: "other"
+    category: expense.category
   };
   setExpenses([...expenses, newExpense]);
 }
@@ -54,8 +55,6 @@ function editExpense(id) {
 
 
 function updateExpense(updatedExpense) {
-  console.log("Updated expense received:", updatedExpense);
-
   setExpenses(prevExpenses =>
     prevExpenses.map(expense =>
       expense.id === updatedExpense.id

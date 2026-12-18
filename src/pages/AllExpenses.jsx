@@ -1,23 +1,58 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { ExpenseContext } from "../context/ExpenseContext";
 import ExpenseItem from "../components/ExpenseItem";
 
 function AllExpenses(){
 
 const { expenses } = useContext(ExpenseContext);
+const [selectedCategory, setSelectedCategory] = useState("All");
+const [searchTerm, setSearchTerm] = useState("");
+
+const filteredExpenses = expenses.filter((expense) => {
+  const matchesCategory =
+    selectedCategory === "All" ||
+    expense.category === selectedCategory;
+
+  const matchesSearch =
+    expense.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+  return matchesCategory && matchesSearch;
+});
 
 return(
    <div>
     <h1>All Expenses</h1>
-    {expenses.map((expense) =>(
-     <ExpenseItem
-       key={expense.id}
+    <input
+  type="text"
+  placeholder="Search expenses..."
+  value={searchTerm}
+  onChange={(event) => setSearchTerm(event.target.value)}
+/>
+
+<select
+  value={selectedCategory}
+  onChange={(event) => setSelectedCategory(event.target.value)}
+>
+  <option value="All">All Categories</option>
+  <option value="Food">Food</option>
+  <option value="Travel">Travel</option>
+  <option value="Shopping">Shopping</option>
+  <option value="Recharge">Recharge</option>
+</select>
+
+   {filteredExpenses.length === 0 ? (
+  <p>No expenses found!</p>
+) : (
+  filteredExpenses.map((expense) => (
+    <ExpenseItem
+      key={expense.id}
       id={expense.id}
       title={expense.title}
       amount={expense.amount}
       category={expense.category}
-     />
-    ))}
+    />
+  ))
+)}
    </div>
     );
 }
