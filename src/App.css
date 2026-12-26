@@ -40,3 +40,45 @@
   padding: 12px 0;
   border-bottom: 1px solid #eee;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #222;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 18px 30px;
+  background-color: #1e293b;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #38bdf8;
+}
+
+.nav-link.active {
+  color: #38bdf8;
+  font-weight: bold;
+}
