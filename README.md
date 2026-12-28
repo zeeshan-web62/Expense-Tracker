@@ -1,23 +1,110 @@
-# React + Vite
-This project is built using React and Vite.
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive expense management application built with React and Vite. Track daily expenses, organize transactions by category, and monitor your spending through a dashboard.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard:** View total expenses, transaction count, and highest expense.
+- **Add Expenses:** Add expenses with title, amount, and category.
+- **Edit & Delete:** Update or remove existing expenses.
+- **Category Management:** Organize expenses into Food, Travel, Shopping, Recharge, and Other.
+- **Search:** Search expenses by title.
+- **Category Filter:** Filter expenses by category.
+- **Form Validation:** Prevent empty titles, invalid amounts, and missing categories.
+- **Expense Details:** View individual expense details.
+- **Local Storage:** Persist expense data across browser refreshes.
+- **Responsive Design:** Supports desktop and mobile screens.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- Vite
+- React Router DOM
+- Context API
+- CSS3
+- Browser LocalStorage
+- Git & GitHub
 
-Learning Git and GitHub through practical projects.
+## Installation and Setup
 
-## Expanding the ESLint configuration
+1. Clone the repository:
 
-Currently learning Git commands through practical exercises.
+   ```bash
+   git clone https://github.com/zeeshan-web62/Expense-Tracker.git
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Navigate to the project directory:
 
-Git diff practical test - 12345
+   ```bash
+   cd Expense-Tracker
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in your terminal.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── ExpenseForm.jsx
+│   ├── ExpenseItem.jsx
+│   ├── Layout.jsx
+│   └── SummaryCard.jsx
+├── context/
+│   └── ExpenseContext.jsx
+├── data/
+│   └── Expenses.js
+├── pages/
+│   ├── Dashboard.jsx
+│   ├── AllExpenses.jsx
+│   ├── AddExpense.jsx
+│   ├── ExpenseDetails.jsx
+│   └── NotFound.jsx
+├── App.jsx
+├── App.css
+└── main.jsx
+```
+
+## Learning Outcomes
+
+Through this project, I practised:
+
+- Building reusable React components.
+- Managing state using React Hooks.
+- Sharing application state using Context API.
+- Implementing CRUD operations.
+- Working with React Router.
+- Persisting data using LocalStorage.
+- Implementing search and filtering functionality.
+- Building responsive layouts with CSS.
+- Using Git and GitHub for version control.
+
+## Future Improvements
+
+- Backend integration using Node.js and Express.
+- Database integration using PostgreSQL.
+- Monthly expense reports and charts.
+- User authentication.
+
+## Author
+
+**Zeeshan Ansari**
+
+GitHub: [zeeshan-web62](https://github.com/zeeshan-web62)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
