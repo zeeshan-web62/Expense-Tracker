@@ -1,7 +1,7 @@
 
 import { useContext } from "react";
 import { ExpenseContext } from "../context/ExpenseContext";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function ExpenseItem(props) {
 
@@ -14,14 +14,15 @@ function handleEdit() {
 }
 
   return (
-    <div>
-      <h3>
-  <Link to={`/expenses/${props.id}`}>
-    {props.title}
-  </Link>
-</h3>
-      <p>Category: {props.category}</p>
-      <p style={{color:props.amount >500 ? "red" : "black"}}>Amount: ₹{props.amount}</p>
+    <div className="expense-item">
+<h3 className="expense-title">{props.title}</h3>
+<p className="expense-category">{props.category}</p>
+<p
+  className="expense-amount"
+  style={{ color: props.amount > 500 ? "red" : "black" }}
+>
+  Amount: ₹{props.amount}
+</p>
      <button onClick={() =>deleteExpense(props.id)}>
        Delete
      </button>

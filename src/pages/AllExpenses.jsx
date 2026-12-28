@@ -20,25 +20,29 @@ const filteredExpenses = expenses.filter((expense) => {
 });
 
 return(
-   <div>
-    <h1>All Expenses</h1>
-    <input
-  type="text"
-  placeholder="Search expenses..."
-  value={searchTerm}
-  onChange={(event) => setSearchTerm(event.target.value)}
-/>
+   <div className="all-expenses-page">
+    <h1 className="all-expenses-title">All Expenses</h1>
+    
+<div className="expense-filters">
+  <input
+    type="text"
+    placeholder="Search expenses..."
+    value={searchTerm}
+    onChange={(event) => setSearchTerm(event.target.value)}
+  />
 
-<select
-  value={selectedCategory}
-  onChange={(event) => setSelectedCategory(event.target.value)}
->
-  <option value="All">All Categories</option>
-  <option value="Food">Food</option>
-  <option value="Travel">Travel</option>
-  <option value="Shopping">Shopping</option>
-  <option value="Recharge">Recharge</option>
-</select>
+  <select
+    value={selectedCategory}
+    onChange={(event) => setSelectedCategory(event.target.value)}
+  >
+    <option value="All">All Categories</option>
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Recharge">Recharge</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
 
    {filteredExpenses.length === 0 ? (
   <p>No expenses found!</p>

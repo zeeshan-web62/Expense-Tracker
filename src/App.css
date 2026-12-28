@@ -10,15 +10,18 @@
   padding: 20px;
   border: 1px solid #ddd;
   border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
   background: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-@media (max-width: 768px) {
-  .summary-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
 }
+
 
 @media (max-width: 480px) {
   .summary-grid {
@@ -34,12 +37,30 @@
   background: white;
 }
 
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .category-summary {
+  margin: 20px 10px;
+  padding: 15px;
+ }
+}
+
 .category-row {
   display: flex;
   justify-content: space-between;
-  padding: 12px 0;
+  align-items: center;
+  padding: 14px 5px;
   border-bottom: 1px solid #eee;
+  transition: background-color 0.2s ease;
 }
+
+
+.category-row:hover {
+  background-color: #f8fafc;
+}
+
 
 * {
   box-sizing: border-box;
@@ -81,4 +102,153 @@ button, input, select {
 .nav-link.active {
   color: #38bdf8;
   font-weight: bold;
+}
+
+.expense-item {
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.expense-title {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.expense-amount {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.expense-form {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.expense-form input,
+.expense-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.expense-form button {
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.expense-form button:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .expense-form {
+    width: 90%;
+    margin: 20px auto;
+    padding: 18px;
+  }
+}
+
+/* Add Expense page heading */
+.add-expense-title {
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.dashboard-title {
+  margin: 25px 20px;
+  font-size: 28px;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    gap: 12px;
+    padding: 15px 10px;
+    justify-content: center;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+}
+
+.all-expenses-page {
+  padding: 20px;
+}
+
+.all-expenses-title {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+
+.expense-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.expense-filters input,
+.expense-filters select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+}
+
+.expense-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+
+.expense-item button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.expense-item button:first-of-type {
+  background-color: #dc2626;
+}
+
+.expense-item button:last-of-type {
+  background-color: #2563eb;
+}
+
+.expense-item button:hover {
+  opacity: 0.85;
+}
+
+.expense-category {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 13px;
+  margin: -10px 0 0;
 }
